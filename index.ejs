@@ -1,0 +1,40 @@
+\
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chatbot Multi-AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Chatbot Multi‑AI</div>
+    <div class="controls">
+      <select id="provider">
+        <option value="openai">OpenAI (ChatGPT)</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="gemini">Gemini</option>
+        <option value="ollama">Ollama (Local)</option>
+      </select>
+      <button id="btnClear" class="btn ghost">Clear</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="chat" class="chat"></section>
+
+    <form id="form" class="composer">
+      <textarea id="text" rows="2" placeholder="Tulis pesan... (Enter untuk kirim, Shift+Enter baris baru)"></textarea>
+      <button class="btn" type="submit">Kirim</button>
+    </form>
+
+    <p class="hint">Provider default: <b><%= defaultProvider %></b>. Kamu bisa ganti via dropdown.</p>
+  </main>
+
+  <script>
+    window.__DEFAULT_PROVIDER__ = "<%= defaultProvider %>";
+  </script>
+  <script src="/chat.js"></script>
+</body>
+</html>
